@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Loom Shell">
+  <!-- Hard comic offset shadow -->
+  <rect x="14" y="14" width="104" height="104" rx="8" fill="#05070B"/>
+  <!-- Base ink card -->
+  <rect x="8" y="8" width="104" height="104" rx="8" fill="#0C1018" stroke="#93C9F5" stroke-width="3"/>
+  <!-- Inner filigree gold hairline frame -->
+  <rect x="16" y="16" width="88" height="88" rx="4" fill="none" stroke="#DFC180" stroke-width="1.25" stroke-opacity="0.7"/>
+
+  <!-- Woven frost-loom warp & weft threads -->
+  <g stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Diagonal lattice -->
+    <path d="M36 36 L84 84 M84 36 L36 84" stroke="#5D8CC2" stroke-width="2.5" stroke-opacity="0.85"/>
+    <!-- Vertical & horizontal woven bars -->
+    <path d="M60 26 L60 94 M26 60 L94 60" stroke="#93C9F5" stroke-width="3"/>
+    <!-- Woven diamond frame -->
+    <polygon points="60,28 92,60 60,92 28,60" fill="#121824" fill-opacity="0.88" stroke="#EEF4FA" stroke-width="2.5"/>
+    <!-- Inner woven threads -->
+    <path d="M46 46 L74 46 L74 74 L46 74 Z" fill="none" stroke="#93C9F5" stroke-width="2"/>
+    <!-- Imperial gold center prism -->
+    <polygon points="60,46 74,60 60,74 46,60" fill="#DFC180" stroke="#0C1018" stroke-width="2"/>
+    <circle cx="60" cy="60" r="3.5" fill="#0C1018"/>
+  </g>
+</svg>

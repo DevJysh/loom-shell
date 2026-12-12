@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a bug, crash, visual glitch, or memory leak in Loom Shell.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Clear and concise summary of what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Start Loom Shell on Niri
+        2. Run `...`
+        3. Observe `...`
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Output of `loom doctor` and `niri --version`.
+      placeholder: |
+        - Loom Shell version:
+        - Niri version:
+        - Distro & kernel:
+        - GPU & driver:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Screenshots
+      description: Relevant logs, memory diagnostics (`loom doctor --mem`), or screenshots.
+      render: shell

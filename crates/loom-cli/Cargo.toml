@@ -1,0 +1,20 @@
+[package]
+name = "loom-cli"
+description = "Command-line control plane for Loom Shell IPC, diagnostics, updates, and Hub management."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "loom"
+path = "src/main.rs"
+
+[dependencies]
+loom-accel.workspace = true
+loom-core.workspace = true
+
+[lints]
+workspace = true

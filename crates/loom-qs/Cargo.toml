@@ -1,0 +1,15 @@
+[package]
+name = "loom-qs"
+description = "Pure-Rust declarative Wayland layer-shell UI runtime powering Loom Shell."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+loom-core.workspace = true
+
+[lints]
+workspace = true

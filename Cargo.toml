@@ -1,0 +1,42 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/loom-core",
+    "crates/loom-hub-schema",
+    "crates/loom-qs",
+    "crates/loom-accel",
+    "crates/loom-cli",
+    "crates/loom-shell",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+license = "MIT"
+authors = ["DevJysh"]
+repository = "https://github.com/DevJysh/loom-shell"
+homepage = "https://github.com/DevJysh/loom-shell"
+keywords = ["wayland", "niri", "desktop-shell", "layer-shell", "rust"]
+categories = ["gui", "os::linux-apis"]
+
+[workspace.dependencies]
+loom-core = { path = "crates/loom-core" }
+loom-hub-schema = { path = "crates/loom-hub-schema" }
+loom-qs = { path = "crates/loom-qs" }
+loom-accel = { path = "crates/loom-accel" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+opt-level = 3

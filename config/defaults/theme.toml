@@ -1,0 +1,9 @@
+[theme]
+source = "palette"
+palette = "Anastasya"
+mode = "dark"
+sync_color_scheme = true
+
+[theme.templates]
+enabled = true
+targets = ["niri", "gtk3", "gtk4", "qt", "ghostty", "alacritty", "btop"]
