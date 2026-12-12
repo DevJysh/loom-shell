@@ -1,0 +1,40 @@
+[shell]
+family = "folio"
+style = "ligne-claire"
+polkit_agent = true
+font_family = "Space Grotesk"
+display_font = "Bebas Neue"
+accent_font = "Cinzel"
+mono_font = "JetBrains Mono"
+corner_radius = 2.0
+border_width = 2.0
+shadow_offset_x = 4.0
+shadow_offset_y = 4.0
+paper_grain_opacity = 0.04
+halftone_opacity = 0.05
+time_format = "%H:%M"
+date_format = "%A, %d %b"
+
+[motion]
+preset = "calm"
+spring_stiffness = 320.0
+spring_damping = 34.0
+reduce_motion = false
+
+[panel]
+launcher_placement = "floating"
+launcher_width = 760
+control_center_placement = "attached"
+control_center_width = 700
+window_switcher_style = "carousel"
+
+[notifications]
+position = "top_right"
+width = 370
+border_width = 2.0
+show_progress_bar = true
+
+[osd]
+enabled = true
+position = "top_center"
+hide_delay_ms = 1400

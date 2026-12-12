@@ -1,0 +1,34 @@
+name: Feature Request
+description: Propose a new widget, shell family enhancement, or capability.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - loom-qs (Runtime / Rendering / Animations)
+        - loom-accel (Daemon / Niri IPC / Services)
+        - loom-cli (CLI / Updates / Diagnostics)
+        - Shell Families & Design System
+        - Loom Hub & Plugins
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Motivation
+      description: What workflow or problem does this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Describe the expected UX, configuration surface, or API.
+    validations:
+      required: true

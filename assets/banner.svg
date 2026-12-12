@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Loom Shell — A calming presence for Niri">
+  <defs>
+    <pattern id="halftone" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="#93C9F5" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <!-- Outer background -->
+  <rect width="1200" height="300" fill="#080B12"/>
+
+  <!-- Hard comic offset shadow -->
+  <rect x="34" y="34" width="1140" height="240" rx="6" fill="#030508"/>
+
+  <!-- Main editorial comic panel -->
+  <rect x="24" y="24" width="1140" height="240" rx="6" fill="#0C1018" stroke="#93C9F5" stroke-width="3"/>
+
+  <!-- Subtle halftone corner band -->
+  <rect x="860" y="27" width="301" height="234" rx="3" fill="url(#halftone)"/>
+
+  <!-- Inner gold filigree frame -->
+  <rect x="36" y="36" width="1116" height="216" rx="3" fill="none" stroke="#DFC180" stroke-width="1.2" stroke-opacity="0.55"/>
+
+  <!-- Vertical gutter divider -->
+  <line x1="230" y1="36" x2="230" y2="252" stroke="#3D5270" stroke-width="2"/>
+
+  <!-- Left Crest -->
+  <g transform="translate(68, 84)">
+    <rect x="8" y="8" width="116" height="116" rx="6" fill="#05070B"/>
+    <rect x="2" y="2" width="116" height="116" rx="6" fill="#121824" stroke="#93C9F5" stroke-width="2.5"/>
+    <path d="M32 32 L88 88 M88 32 L32 88" stroke="#5D8CC2" stroke-width="2.5"/>
+    <path d="M60 22 L60 98 M22 60 L98 60" stroke="#93C9F5" stroke-width="3"/>
+    <polygon points="60,24 96,60 60,96 24,60" fill="#0C1018" stroke="#EEF4FA" stroke-width="2.5"/>
+    <rect x="44" y="44" width="32" height="32" fill="none" stroke="#93C9F5" stroke-width="2"/>
+    <polygon points="60,44 76,60 60,76 44,60" fill="#DFC180" stroke="#0C1018" stroke-width="2"/>
+    <circle cx="60" cy="60" r="3.5" fill="#0C1018"/>
+  </g>
+
+  <!-- Masthead Copy -->
+  <text x="272" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="3.5" fill="#DFC180">NIRI WAYLAND SHELL  //  PURE RUST  //  LIGNE CLAIRE</text>
+  <text x="270" y="164" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#EEF4FA">LOOM SHELL</text>
+  <text x="272" y="206" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500" letter-spacing="0.8" fill="#A9BCD4">A calming presence — fast, leak-free, and built for graphic-novel clarity.</text>
+
+  <!-- Right Palette Stamp Card (Anastasya) -->
+  <g transform="translate(918, 66)">
+    <rect x="6" y="6" width="204" height="156" rx="4" fill="#05070B"/>
+    <rect x="0" y="0" width="204" height="156" rx="4" fill="#121824" stroke="#3D5270" stroke-width="2"/>
+    <text x="16" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2" fill="#DFC180">PALETTE // 01</text>
+    <text x="16" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#EEF4FA">Anastasya</text>
+    <line x1="16" y1="64" x2="188" y2="64" stroke="#2A3A52" stroke-width="1.5"/>
+
+    <!-- Swatches -->
+    <rect x="16" y="80" width="28" height="28" rx="2" fill="#93C9F5" stroke="#EEF4FA" stroke-width="1.5"/>
+    <rect x="52" y="80" width="28" height="28" rx="2" fill="#EEF4FA" stroke="#3D5270" stroke-width="1.5"/>
+    <rect x="88" y="80" width="28" height="28" rx="2" fill="#DFC180" stroke="#0C1018" stroke-width="1.5"/>
+    <rect x="124" y="80" width="28" height="28" rx="2" fill="#5D8CC2" stroke="#EEF4FA" stroke-width="1.5"/>
+    <rect x="160" y="80" width="28" height="28" rx="2" fill="#0C1018" stroke="#93C9F5" stroke-width="1.5"/>
+
+    <text x="16" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8EA3BD">FOLIO · WEAVE · PLATE · DESK</text>
+  </g>
+</svg>

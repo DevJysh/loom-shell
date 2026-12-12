@@ -1,0 +1,21 @@
+[bar]
+order = ["primary"]
+
+[bar.primary]
+enabled = true
+position = "left"
+thickness = 46
+padding = 10
+widget_spacing = 6
+margin_edge = 8
+margin_ends = 10
+radius = 2
+border_width = 2.0
+capsule = true
+capsule_border_width = 1.5
+contact_shadow = true
+reserve_space = true
+
+start = ["crest", "workspaces", "sysmon"]
+center = ["clock", "date", "clipboard"]
+end = ["audio_visualizer", "notifications", "brightness", "session"]
