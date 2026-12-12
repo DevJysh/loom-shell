@@ -1,76 +1,87 @@
 # Loom Shell Architecture
 
-Loom Shell is structured around strict separation of concerns between **rendering**, **background system services**, **CLI control**, and **third-party extensions**, all written in pure Rust.
+Loom Shell is a unified, native desktop shell suite written in pure Rust for Niri. Instead of stacking heavy general-purpose toolkits or maintaining a custom binary updater, every surface shares one lean Wayland + GPU runtime (`loom-qs`) and a single background services engine (`loom-accel`).
 
 ```mermaid
 flowchart LR
-    Niri["Niri Compositor\n(Wayland + IPC Socket)"] <-->|"zwlr_layer_shell / session-lock"| QS["loom-qs\n(Pure-Rust Runtime)"]
-    Niri <-->|"event-stream JSON"| Accel["loom-accel\n(Background Daemon)"]
-    DBus["D-Bus / PipeWire / logind\n(MPRIS, Notify, Polkit, Audio)"] <--> Accel
-    Accel <-->|"Typed Shared State"| QS
-    CLI["loom-cli (`loom`)"] <-->|"Unix Socket IPC"| Accel
-    CLI <-->|"Live UI Commands"| QS
-    Hub["Loom Hub\n(SHA-256 Verified Packages)"] -.->|"Install / Check"| CLI
-    Hub -.->|"Sandboxed Luau + Assets"| QS
-    Config["~/.config/loom/*.toml\n& Palettes"] --> QS
-    Config --> Accel
+    Niri["Niri Compositor\n(Wayland + IPC Socket)"] <-->|"zwlr_layer_shell / xdg-toplevel / session-lock"| QS["loom-qs\n(Pure-Rust GPU Runtime)"]
+    Niri <-->|"event-stream JSON"| Accel["loom-accel\n(Services Engine)"]
+    DBus["D-Bus / PipeWire / logind\n(MPRIS, Notify, Polkit, Portal)"] <--> Accel
+    Accel <-->|"Typed State"| Shell["loom-shell\n(Bar · Panels · Canvas · Lock)"]
+    QS --> Shell
+    QS --> Launcher["loom-launcher\n(Multi-Mode & dmenu)"]
+    QS --> Files["loom-files\n(Explorer & XDG Portal)"]
+    CLI["loom-cli (`loom`)"] <-->|"Unix Socket IPC"| Shell
+    Config["~/.config/loom/*.toml\n& Palettes"] --> Shell
+    Config --> Launcher
+    Config --> Files
 ```
 
-## Components
+## Compositor Separation
+
+Loom Shell is strictly a desktop shell and companion utility suite — never a window manager. Niri owns tiling, scrolling columns, workspace policy, and input routing. Loom Shell hooks directly into standard Wayland protocols (`zwlr_layer_shell_v1`, `xdg_popup`, `ext-session-lock-v1`, `wp_fractional_scale_v1`, `zwlr_screencopy_manager_v1`) and Niri's native JSON IPC stream.
+
+## Core Components
 
 ### 1. `loom-qs` — Pure-Rust Wayland UI Runtime
 
-A custom declarative Wayland shell runtime designed to deliver hot-reloadable UI composition without heavy C++/Qt dependencies:
+A lightweight declarative scene-graph runtime replacing Qt/GTK dependencies:
 
-- **Wayland Backend**: `smithay-client-toolkit` supporting `zwlr_layer_shell_v1`, `xdg_popup`, `ext-session-lock-v1`, `wp_fractional_scale_v1`, and screencopy protocols. Multi-output aware by design.
-- **GPU Comic Renderer**: `wgpu` + `vello` vector rendering paired with custom WGSL shaders (`comic_panel.wgsl` for crisp ink strokes, hard offset shadows, paper grain, and halftone dots; `transition.wgsl` for GPU wallpaper and lockscreen transitions).
-- **Layout & Text**: `taffy` (Flexbox & Grid) and `cosmic-text` (subpixel font shaping, Nerd Font glyphs, and vertical bar typography).
-- **Declarative Scripting**: Sandboxed Luau (`mlua`) exposing reactive UI primitives (`ui.panel`, `ui.row`, `ui.column`, `ui.capsule`, `ui.label`, `ui.image`, `ui.spring`, `ui.halftone`) with sub-20ms hot-reload.
+- **Wayland Backend**: `smithay-client-toolkit` with multi-output awareness and fractional scaling.
+- **GPU Comic Renderer**: `wgpu` + `vello` vector rendering paired with custom WGSL shaders (`comic_panel.wgsl` for crisp `2px` ink borders, hard offset contact shadows, subtle paper grain, and halftone accents; `transition.wgsl` for wallpaper and lockscreen transitions).
+- **Layout & Typography**: `taffy` (Flexbox & Grid) and `cosmic-text` (subpixel font shaping, Nerd Font fallback, and `tabular-nums` alignment).
+- **Sandboxed Scripting**: Embedded Luau (`mlua`) for hot-reloadable widgets and Loom Hub extensions without bloating core Rust code.
 
-### 2. `loom-accel` — Background Native Accelerator
+### 2. `loom-accel` — Native Services Engine
 
-Offloads I/O, IPC, and compute-heavy work from the rendering thread:
+Runs asynchronously off the UI thread so animations stay locked to monitor refresh rate:
 
 - Persistent subscription to `niri msg --json event-stream`.
-- Wallpaper OKLCH / tonal color extraction and busy-region complexity sampling.
-- Bounded-LRU thumbnail, app icon, and album-art cache.
+- Wallpaper OKLCH color extraction and busy-region complexity sampling.
+- Bounded-LRU thumbnail, app icon, and album-art cache reusing FreeDesktop caches.
 - Hardware telemetry (CPU, GPU, thermals, battery, network) without subprocess polling.
 - Fuzzy application, window, and clipboard indexer.
-- D-Bus integrations: MPRIS2, `org.freedesktop.Notifications`, NetworkManager, BlueZ, `logind`, and Polkit agent.
-- PipeWire audio volume control and FFT spectrum stream.
+- D-Bus & PipeWire integrations: MPRIS2, `org.freedesktop.Notifications`, NetworkManager, BlueZ, `logind`, Polkit agent, and audio volume/FFT spectrum.
 
-### 3. `loom-cli` (`loom`)
+### 3. `loom-launcher` — Rust Multi-Mode Launcher
 
-Low-latency control plane over Unix domain sockets:
+A Rofi-class keyboard-first launcher redesigned in Loom Shell's comic editorial language:
 
-- `loom msg panel-toggle <surface>` — Toggle launcher, control-center, wallpaper, or session panels.
-- `loom msg settings-toggle` — Toggle the live Visual Settings Studio.
-- `loom msg session lock` — Engage the native `ext-session-lock-v1` lockscreen.
-- `loom msg volume-up|volume-down|volume-mute|mic-mute` — Audio controls (lockscreen-safe).
-- `loom msg media play|stop|next|previous` — MPRIS playback controls.
-- `loom msg brightness-up|brightness-down` — Display backlight controls.
-- `loom style set <name>` — Switch visual style without restarting the shell.
-- `loom theme apply <palette|wallpaper>` — Apply palette and sync templates atomically.
-- `loom hub search|install|remove|update|check` — Manage and validate Loom Hub packages.
-- `loom doctor [--mem] [--wayland]` — Audit compositor integration, memory usage, and active surfaces.
-- `loom update [--check] [--rollback]` — Fetch SHA-256 verified prebuilt artifacts with atomic swap.
+- Modes: `drun`, `run`, `window` (Niri-aware), `ssh`, `filebrowser`, `clipboard`, `calc`, `emoji`, and `dmenu` stdin/stdout piping.
+- Sub-5ms fuzzy ranking with frecent weighting, tabbed mode navigation, and optional live preview pane.
+- Works both integrated inside `loom-shell` (`loom msg panel-toggle launcher`) and standalone (`loom-launcher --dmenu`).
+
+### 4. `loom-files` — Native Wayland File Explorer & Portal
+
+A GPU-accelerated pure-Rust file manager designed for zero-stutter responsiveness:
+
+- Single-process multi-window architecture with tabs and split-pane view.
+- Grid, List, and Miller columns views with clickable breadcrumbs, instant filtering, and recursive search.
+- Background async directory listing, sandboxed thumbnail decoding (reusing the FreeDesktop thumbnail cache), and undoable file operations (copy, move, symlink, batch rename, merge, Trash).
+- Rich side preview panel (images, selectable text, PDFs, media), archive browsing/creation/extraction, and removable/LUKS/network drive integration.
+- Native `xdg-desktop-portal` Open/Save file picker sharing Loom Shell's live theme hot-reload.
+
+### 5. `loom-cli` (`loom`)
+
+Low-latency Unix-socket IPC control plane:
+
+- `loom msg panel-toggle <launcher|control-center|wallpaper|session>`
+- `loom msg settings-toggle`
+- `loom msg session lock`
+- `loom msg volume-up|volume-down|volume-mute|mic-mute`
+- `loom msg media play|stop|next|previous`
+- `loom msg brightness-up|brightness-down`
+- `loom style set <name>` / `loom theme apply <palette|wallpaper>`
+- `loom hub search|install|remove|check`
+- `loom doctor [--mem] [--wayland]`
 
 ## Zero-Leak Memory Invariants
 
-Memory stability is enforced structurally across all crates:
+Memory discipline is structural across the entire workspace:
 
-1. **`unsafe_code = "deny"`** at the workspace level for core logic, isolating platform FFI strictly to audited dependencies.
-2. **Arena-Backed UI Trees**: Each Wayland surface owns a generational arena. Closing a panel, reloading a script, or switching styles frees the entire generation in O(1), preventing reference cycles.
-3. **RAII Surface Ownership**: Every `LayerSurface`, `PopupSurface`, and `LockSurface` destroys its Wayland protocol handles and GPU swapchain textures on `Drop`, including on monitor unplug or session unlock.
+1. **`unsafe_code = "deny"`** across workspace crates; low-level FFI stays strictly inside audited graphics/Wayland crates.
+2. **Arena-Backed UI Trees**: Closing a popup, launcher, or reloading a plugin drops the entire UI node generation in O(1), preventing reference cycles.
+3. **RAII Surface Ownership**: Every `LayerSurface`, `PopupSurface`, `ToplevelSurface`, and `LockSurface` destroys its Wayland protocol handles and GPU swapchain textures on `Drop`, including monitor hot-unplug and unlock events.
 4. **Hard-Capped Caches**: All wallpaper, thumbnail, album-art, and glyph caches enforce explicit byte budgets with LRU eviction.
-5. **Plugin Sandboxing**: Each Hub plugin runs inside an isolated Luau state with an enforced memory limit (8 MiB default) and per-frame time budget.
-6. **Soak-Test Verification**: CI validates repeated panel open/close, style switches, wallpaper transitions, and lock/unlock cycles for flat RSS and Wayland object counts.
-
-## Distribution Model
-
-End users install and update prebuilt, SHA-256 verified release bundles:
-
-1. Release builds target `x86_64` and `aarch64` Linux with LTO and symbol stripping.
-2. Each release publishes a signed manifest listing per-component SHA-256 digests.
-3. `loom update` downloads changed artifacts to a staging directory, verifies every hash, swaps the active symlink atomically, and rolls back automatically if startup health checks fail.
-4. User configuration (`~/.config/loom/`) and local plugins (`~/.config/loom/local-plugins/`) remain isolated from updates.
+5. **Sandboxed Plugins**: Each Luau widget runs in an isolated state with an enforced heap budget (8 MiB default) and per-frame time cap.
+6. **Automated Soak Testing**: CI validates repeated panel, launcher, file-window, wallpaper, and lock/unlock cycles for flat RSS and Wayland object counts.

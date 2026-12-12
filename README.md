@@ -15,127 +15,156 @@
 
 <p align="center">
   <strong>Loom Shell</strong> — <em>a calming presence</em>.<br>
-  A fast, leak-free Wayland desktop shell written in pure Rust for <a href="https://github.com/YaLTeR/niri">Niri</a>, built around a tactile <strong>Ligne Claire</strong> comic aesthetic, its own declarative Rust runtime, and a curated plugin hub.
+  A complete, lean Wayland desktop shell built in pure Rust for <a href="https://github.com/YaLTeR/niri">Niri</a> — uniting a segmented comic-style bar, a native Rust multi-mode launcher, a GPU-accelerated file explorer, and a custom zero-leak Wayland runtime.
+</p>
+
+<p align="center">
+  <img src="assets/bar-preview.svg" alt="Loom Shell Segmented Comic Top Bar" width="100%">
 </p>
 
 ---
 
-## Highlights
+## Why Loom Shell
 
-- **Pure-Rust Runtime (`loom-qs`)** — Declarative Wayland layer-shell, popup, and session-lock runtime built on `smithay-client-toolkit`, `wgpu`/`vello`, `taffy`, `cosmic-text`, and a sandboxed Luau scripting engine. No Qt or C++ runtime overhead.
-- **Zero-Leak Discipline** — Arena-backed UI trees, strict RAII Wayland & GPU surface teardown, hard-capped texture LRU caches, per-plugin heap budgets, and automated soak testing.
-- **Graphic-Novel Clarity** — Crisp `2px` ink borders, tight corners, offset contact shadows, subtle paper-grain & halftone shaders, and restrained editorial typography.
-- **Calm, Frame-Paced Motion** — Critically damped spring physics and GPU transitions (`ink-wash`, `page-wipe`, `diamond`, `melt`) synchronized to Wayland frame callbacks with zero idle wakeups.
-- **Prebuilt & Verified Distribution** — Release builds are fetched prebuilt and verified by SHA-256 with atomic staging and instant rollback — zero local compilation required for end users.
+Most Wayland setups stitch together half a dozen unrelated tools with mismatched themes, heavy toolkits, and subtle memory leaks. Loom Shell takes a single, disciplined approach:
+
+- **One Native Stack, Zero Bloat** — Built directly on `smithay-client-toolkit`, `wgpu`/`vello`, `taffy`, and `cosmic-text`. No Qt, no GTK, no Electron, and no custom self-updater daemon.
+- **Compositor-Respectful** — Niri owns window management and scrolling layouts; Loom Shell focuses strictly on presentation, controls, overlays, and daily desktop utilities.
+- **Comic Editorial Craft (*Ligne Claire*)** — Crisp `2px` ink borders, tight corners, hard offset contact shadows, subtle paper-grain textures, and intentional typographic hierarchy.
+- **Smooth, Frame-Paced Motion** — Critically damped spring physics synchronized to Wayland frame callbacks. When the shell is still, it renders **zero frames**.
+- **Engineered Not to Leak** — Arena-backed UI trees, strict RAII Wayland/GPU surface cleanup, hard-capped texture LRU caches, `unsafe_code = "deny"`, and automated leak soak tests.
 
 ---
 
-## Core Surfaces
+## Core Suite
 
-| Surface | Description |
-| :--- | :--- |
-| **Edge Bar & Capsules** | Left, right, top, or bottom bar with inked capsules, workspace strip, audio visualizer, telemetry, notifications, and attached comic panels. |
-| **Command Launcher & Control Center** | Sub-5ms fuzzy app/window/clipboard launcher and attached quick-settings panel for PipeWire, MPRIS, NetworkManager, BlueZ, and brightness. |
-| **Visual Settings Studio** | Every configuration option is illustrated by a live miniature preview of what it changes, with instant hot-apply. |
-| **Desktop Canvas** | Per-monitor `16px` snap-to-grid widget canvas with sizing, z-stacking, and wallpaper busy-region avoidance. |
-| **Calm Lockscreen** | Native `ext-session-lock-v1` lockscreen with editorial clock, live MPRIS media controls, PAM authentication, and GPU transitions. |
-| **Loom Hub** | Curated registry of themes, bar/desktop/lockscreen widgets, templates, layouts, and web apps with explicit capability manifests and SHA-256 verification. |
-| **Native Niri Integration** | Persistent `niri msg --json event-stream` subscription, column-aware carousel window switcher, and automatic `loom.kdl` focus/border theme sync. |
+### 1. Desktop Shell (`loom-shell` & `loom-qs`)
 
-Four global material styles apply cleanly across every surface: **Ligne Claire** *(default)*, **Nocturne Ink**, **Washi Paper**, and **Quiet Glass**.
+A unified, single-process Wayland shell with hot-reloadable configuration and sandboxed Luau extensibility (`Loom Hub`):
+
+- **Segmented Comic Bar** — Default top bar organized into three inked capsule zones (Left: crest, active window, now playing, tray, updates · Center: running-app & workspace dock with bold active underline · Right: audio, network, battery, CPU, clock, night light, notifications). Configurable to `top`, `bottom`, `left`, or `right`.
+- **Control Center, Notifications & OSD** — Attached quick-settings panel (PipeWire, MPRIS, NetworkManager, BlueZ, power profiles, brightness), Freedesktop notification center, and lockscreen-safe volume/brightness OSDs.
+- **Visual Settings Studio** — Every setting is paired with a live miniature preview showing exactly what it changes.
+- **Desktop Canvas & Calm Lockscreen** — `16px` snap-to-grid desktop widget canvas with wallpaper busy-region avoidance, plus a native `ext-session-lock-v1` lockscreen with PAM authentication, live MPRIS controls, and GPU shader transitions (`ink-wash`, `page-wipe`, `diamond`, `melt`).
+- **Deep Niri Integration** — Persistent `niri msg --json event-stream` subscription, column-aware carousel window switcher, and automatic `loom.kdl` theme synchronization.
+
+### 2. Multi-Mode Launcher (`loom-launcher`)
+
+A Rofi-class application launcher rebuilt from scratch in pure Rust and redesigned from the ground up to match Loom Shell's comic aesthetic:
+
+- **Full Mode Suite** — `drun` (XDG apps), `run` (`$PATH` executables), `window` (live Niri columns & workspaces), `ssh`, `filebrowser`, `clipboard`, `calc`, `emoji`, and `dmenu` (scriptable stdin/stdout mode).
+- **Keyboard-First & Instant** — Sub-5ms fuzzy matching, frecent ranking, tabbed mode switching, icon badges, preview pane, and spring-driven open/close transitions.
+- **Standalone or Integrated** — Invoke directly from scripts (`loom-launcher --dmenu`) or toggle instantly through `loom msg panel-toggle launcher`.
+
+### 3. Native File Explorer (`loom-files`)
+
+A GPU-accelerated pure-Rust Wayland file explorer sharing Loom Shell's renderer and live theme engine:
+
+- **Fast & Non-Blocking** — Single-process multi-window architecture with tabs and split view; directory scanning, file operations, and sandboxed thumbnail decoding run asynchronously off the UI thread while reusing the standard FreeDesktop thumbnail cache.
+- **Flexible Views & Navigation** — Grid, List, and Miller columns layouts, clickable breadcrumbs, instant directory filtering, recursive search, and grouping.
+- **Rich Previews & Archives** — Side preview panel for images, selectable text, PDFs, and media; browse, create, and extract archives (including password-protected formats) with drag-out support.
+- **Everyday Power** — Undo/Redo for file operations, Trash support, batch rename, removable/LUKS/network mounts, and a native **`xdg-desktop-portal`** Open/Save file picker styled identically to the shell.
 
 ---
 
 ## Default Palette — Anastasya
 
-Loom Shell ships with **Anastasya** ([`palettes/anastasya.json`](palettes/anastasya.json)) as its signature theme — glacial pale blue, silver snow, deep winter slate, and imperial filigree gold, tuned for both dark (*Winter*) and light (*Snow*) sessions.
+Bundled in [`palettes/anastasya.json`](palettes/anastasya.json) with tuned dark (*Winter*) and light (*Snow*) modes — glacial pale blue, silver snow, deep winter slate, and imperial filigree gold.
 
-| Token | Dark (*Winter*) | Light (*Snow*) | Role |
+| Role | Dark (*Winter*) | Light (*Snow*) | Usage |
 | :--- | :--- | :--- | :--- |
 | **Primary** | ![](https://img.shields.io/badge/%20-%2393C9F5-93C9F5?style=flat&labelColor=0C1018) `#93C9F5` | ![](https://img.shields.io/badge/%20-%232B659C-2B659C?style=flat&labelColor=F4F8FC) `#2B659C` | Active ink borders, focus rings, key indicators |
-| **Secondary** | ![](https://img.shields.io/badge/%20-%23DFC180-DFC180?style=flat&labelColor=0C1018) `#DFC180` | ![](https://img.shields.io/badge/%20-%239A7730-9A7730?style=flat&labelColor=F4F8FC) `#9A7730` | Filigree rules, hover highlights, editorial accents |
+| **Secondary** | ![](https://img.shields.io/badge/%20-%23DFC180-DFC180?style=flat&labelColor=0C1018) `#DFC180` | ![](https://img.shields.io/badge/%20-%239A7730-9A7730?style=flat&labelColor=F4F8FC) `#9A7730` | Active dock underline, filigree rules, hover highlights |
 | **Tertiary** | ![](https://img.shields.io/badge/%20-%235D8CC2-5D8CC2?style=flat&labelColor=0C1018) `#5D8CC2` | ![](https://img.shields.io/badge/%20-%23476E9E-476E9E?style=flat&labelColor=F4F8FC) `#476E9E` | Secondary accents, telemetry graphs |
-| **Background** | ![](https://img.shields.io/badge/%20-%230C1018-0C1018?style=flat&labelColor=4B6488) `#0C1018` | ![](https://img.shields.io/badge/%20-%23F4F8FC-F4F8FC?style=flat&labelColor=384E6E) `#F4F8FC` | Base ink / snow canvas |
-| **Surface** | ![](https://img.shields.io/badge/%20-%23121824-121824?style=flat&labelColor=4B6488) `#121824` | ![](https://img.shields.io/badge/%20-%23EAF1F8-EAF1F8?style=flat&labelColor=384E6E) `#EAF1F8` | Primary bars and panels |
-| **Outline** | ![](https://img.shields.io/badge/%20-%234B6488-4B6488?style=flat&labelColor=0C1018) `#4B6488` | ![](https://img.shields.io/badge/%20-%23384E6E-384E6E?style=flat&labelColor=F4F8FC) `#384E6E` | Crisp comic panel strokes |
+| **Background** | ![](https://img.shields.io/badge/%20-%230C1018-0C1018?style=flat&labelColor=4B6488) `#0C1018` | ![](https://img.shields.io/badge/%20-%23F4F8FC-F4F8FC?style=flat&labelColor=384E6E) `#F4F8FC` | Base ink / porcelain snow canvas |
+| **Surface** | ![](https://img.shields.io/badge/%20-%23121824-121824?style=flat&labelColor=4B6488) `#121824` | ![](https://img.shields.io/badge/%20-%23EAF1F8-EAF1F8?style=flat&labelColor=384E6E) `#EAF1F8` | Primary bars, panels, and explorer surfaces |
+| **Outline** | ![](https://img.shields.io/badge/%20-%234B6488-4B6488?style=flat&labelColor=0C1018) `#4B6488` | ![](https://img.shields.io/badge/%20-%23384E6E-384E6E?style=flat&labelColor=F4F8FC) `#384E6E` | Crisp comic panel borders |
+
+Four global material styles apply orthogonally across every surface: **Ligne Claire** *(default)*, **Nocturne Ink**, **Washi Paper**, and **Quiet Glass**.
 
 ---
 
 ## Default Keybinds
 
-Loom Shell ships with a drop-in Niri keybind configuration at [`config/defaults/keybinds.kdl`](config/defaults/keybinds.kdl). Include it directly in `~/.config/niri/config.kdl`:
+Drop [`config/defaults/keybinds.kdl`](config/defaults/keybinds.kdl) into `~/.config/niri/` and include it in `~/.config/niri/config.kdl`:
 
 ```kdl
 include "keybinds.kdl"
 ```
 
-### Shell, Apps & Hardware
-
-| Keybind | Action | Command |
+| Keybind | Action | Target |
 | :--- | :--- | :--- |
 | `Mod + Space` | App Launcher | `loom msg panel-toggle launcher` |
+| `Mod + E` | File Explorer | `loom-files` |
 | `Mod + S` | Control Center | `loom msg panel-toggle control-center` |
 | `Mod + Shift + S` | Settings Studio | `loom msg settings-toggle` |
 | `Mod + Shift + Return` | Wallpaper Selector | `loom msg panel-toggle wallpaper` |
 | `Mod + Alt + L` | Lock Screen | `loom msg session lock` |
 | `Mod + Shift + Q` | Session Menu | `loom msg panel-toggle session` |
-| `Mod + Shift + Escape` | Hotkey Overlay | `show-hotkey-overlay` |
-| `Mod + T` / `Mod + W` / `Mod + E` | Terminal / Browser / Files | `ghostty` / `librewolf` / `nautilus` |
-| `XF86Audio*` | Volume, Mic & MPRIS *(works when locked)* | `loom msg volume-*` / `loom msg media *` |
-| `XF86MonBrightness*` | Display Brightness *(works when locked)* | `loom msg brightness-up` / `brightness-down` |
+| `Mod + T` / `Mod + W` | Terminal / Browser | `ghostty` / `librewolf` |
+| `XF86Audio*` | Volume, Mic & MPRIS *(lockscreen-safe)* | `loom msg volume-*` / `loom msg media *` |
+| `XF86MonBrightness*` | Brightness *(lockscreen-safe)* | `loom msg brightness-up` / `brightness-down` |
 
 <details>
 <summary><strong>Full Niri Window, Column, Workspace & Mode Keybinds</strong></summary>
 
 | Category | Keybind | Action |
 | :--- | :--- | :--- |
-| **Focus** | `Mod + H / J / K / L` or `Arrow Keys` | Focus column left/right, window up/down |
+| **Focus** | `Mod + H / J / K / L` or `Arrows` | Focus column left/right, window up/down |
 | **Move** | `Mod + Ctrl + H / J / K / L` or `Arrows` | Move column left/right, window up/down |
-| **Column Ends** | `Mod + Home / End` (`+ Ctrl` to move) | Jump or move to first / last column |
+| **Column Ends** | `Mod + Home / End` (`+ Ctrl` to move) | Focus or move to first / last column |
 | **Monitors** | `Mod + Shift + Arrows` (`+ Ctrl` to move) | Focus or move column across monitors |
 | **Consume / Expel** | `Mod + [` / `Mod + ]` · `Mod + ,` / `Mod + .` | Consume or expel windows in columns |
-| **Sizing** | `Mod + R` / `Mod + Shift + R` · `Mod + -` / `Mod + =` | Preset widths & ±10% width (`+ Shift` for height) |
-| **Workspaces** | `Mod + 1..9` (`+ Ctrl` to move) · `Mod + Tab` | Switch/move workspace or jump to previous |
-| **Scroll** | `Mod + Wheel` (`+ Ctrl` / `+ Shift`) | Switch workspaces or columns by scroll |
+| **Sizing** | `Mod + R` / `Mod + Shift + R` · `Mod + -` / `Mod + =` | Preset column widths & ±10% (`+ Shift` height) |
+| **Workspaces** | `Mod + 1..9` (`+ Ctrl` to move) · `Mod + Tab` | Switch/move workspace or return to previous |
+| **Scroll** | `Mod + Wheel` (`+ Ctrl` / `+ Shift`) | Navigate workspaces or columns via wheel |
 | **Layout** | `Mod + C` / `Mod + Ctrl + C` · `Mod + Ctrl + F` | Center column(s) / expand to available width |
-| **Modes** | `Mod + A` / `Mod + D` / `Mod + F` / `Mod + M` | Float / maximize column / fullscreen / maximize edges |
-| **Tabs & Overview** | `Mod + Shift + W` · `Mod + O` · `Mod + Shift + V` | Tabbed column / Niri overview / float-tiling focus |
-| **Capture & System** | `Print` · `Mod + Shift + P` · `Mod + Escape` · `Ctrl + Alt + Delete` | Screenshot / monitors off / inhibit escape / quit |
+| **Modes** | `Mod + A` / `Mod + D` / `Mod + F` / `Mod + M` | Float / maximize column / fullscreen / edges |
+| **Tabs & Overview** | `Mod + Shift + W` · `Mod + O` · `Mod + Shift + V` | Tabbed column / Niri overview / float focus |
+| **System** | `Print` · `Mod + Shift + P` · `Mod + Escape` · `Ctrl + Alt + Delete` | Screenshot / monitors off / inhibit escape / quit |
 
 </details>
 
 ---
 
-## Architecture & Workspace
+## Workspace Architecture
 
-Loom Shell is organized as a modular Rust workspace cleanly separating runtime rendering, background services, CLI control, and plugin validation:
+All components live in a single, cleanly partitioned Cargo workspace:
 
 | Crate | Artifact | Responsibility |
 | :--- | :--- | :--- |
 | [`crates/loom-core`](crates/loom-core) | `loom_core` | Shared domain types, bar/style contracts, IPC definitions, and memory budgets |
-| [`crates/loom-qs`](crates/loom-qs) | `loom_qs` | Pure-Rust declarative Wayland layer-shell & session-lock runtime + GPU comic renderer |
-| [`crates/loom-accel`](crates/loom-accel) | `loom_accel` | Background native daemon: Niri IPC, OKLCH color extraction, busy-region sampling, LRU thumbnails, sensors, fuzzy search, MPRIS/FFT |
-| [`crates/loom-cli`](crates/loom-cli) | `loom` | CLI control plane: `loom msg`, `loom doctor`, `loom update`, `loom hub`, `loom theme`, completions |
-| [`crates/loom-hub-schema`](crates/loom-hub-schema) | `loom_hub_schema` | Plugin manifest schema, capability declarations, and SHA-256 verification rules |
-| [`crates/loom-shell`](crates/loom-shell) | `loom-shell` | Main session coordinator bundling runtime, daemon orchestration, and defaults |
+| [`crates/loom-qs`](crates/loom-qs) | `loom_qs` | Pure-Rust declarative Wayland runtime (`sctk`, `wgpu`/`vello`, `taffy`, `cosmic-text`, Luau) |
+| [`crates/loom-accel`](crates/loom-accel) | `loom_accel` | Background engine: Niri IPC, OKLCH color extraction, sensors, fuzzy index, MPRIS/PipeWire FFT |
+| [`crates/loom-launcher`](crates/loom-launcher) | `loom-launcher` | Multi-mode pure-Rust launcher and `dmenu` replacement in Loom Shell's comic style |
+| [`crates/loom-files`](crates/loom-files) | `loom-files` | GPU-accelerated pure-Rust Wayland file explorer and XDG Desktop Portal file picker |
+| [`crates/loom-cli`](crates/loom-cli) | `loom` | CLI control plane (`loom msg`, `loom doctor`, `loom theme`, `loom hub`, completions) |
+| [`crates/loom-hub-schema`](crates/loom-hub-schema) | `loom_hub_schema` | Plugin manifest schema, capability declarations, and package validation |
+| [`crates/loom-shell`](crates/loom-shell) | `loom-shell` | Main session entrypoint integrating runtime, bar, panels, desktop canvas, and lockscreen |
 
-Further documentation:
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — System design, zero-leak memory invariants, and prebuilt distribution pipeline
-- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Ligne Claire grammar, Anastasya palette tokens, typography, and motion curves
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased implementation milestones (`M0` – `M6`)
+Documentation:
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — Runtime stack, component boundaries, and zero-leak engineering invariants
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — Ligne Claire grammar, top-bar capsule anatomy, Anastasya tokens, and motion curves
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Implementation milestones (`M0` – `M6`)
 
 ---
 
-## Quick Start
+## Building from Source
 
-> Loom Shell is currently in active early development (**Milestone 0** — workspace foundation and core contracts).
+> Loom Shell is in active early development (**Milestone 0** — workspace foundation and core contracts).
 
 Requires Rust `1.82+`:
 
 ```bash
 git clone https://github.com/DevJysh/loom-shell.git
 cd loom-shell
+
+# Run formatting, lints, and tests
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
+
+# Inspect session defaults
 cargo run --bin loom -- doctor
 ```
 
@@ -143,6 +172,6 @@ cargo run --bin loom -- doctor
 
 ## Contributing & License
 
-Contributions, bug reports, and design feedback are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
+Issues, design discussions, and pull requests are welcome. Please review [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), and [`SECURITY.md`](SECURITY.md).
 
 Licensed under the [MIT License](LICENSE).

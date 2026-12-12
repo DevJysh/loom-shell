@@ -1,6 +1,6 @@
 [package]
 name = "loom-cli"
-description = "Command-line control plane for Loom Shell IPC, diagnostics, updates, and Hub management."
+description = "Command-line control plane for Loom Shell IPC, diagnostics, theming, and Hub management."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

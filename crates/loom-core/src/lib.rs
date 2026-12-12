@@ -8,15 +8,15 @@ pub const DEFAULT_PALETTE: &str = "Anastasya";
 /// Screen edge where a primary bar or panel anchors.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum BarEdge {
-    /// Anchored to the left display edge.
-    #[default]
-    Left,
-    /// Anchored to the right display edge.
-    Right,
     /// Anchored to the top display edge.
+    #[default]
     Top,
     /// Anchored to the bottom display edge.
     Bottom,
+    /// Anchored to the left display edge.
+    Left,
+    /// Anchored to the right display edge.
+    Right,
 }
 
 impl BarEdge {
@@ -110,7 +110,7 @@ mod tests {
     #[test]
     fn defaults_match_design_contract() {
         assert_eq!(DEFAULT_PALETTE, "Anastasya");
-        assert_eq!(BarEdge::default().as_str(), "left");
+        assert_eq!(BarEdge::default().as_str(), "top");
         assert_eq!(VisualStyle::default().as_str(), "ligne-claire");
         let budget = MemoryBudget::default();
         assert_eq!(budget.texture_cache_bytes, 32 * 1024 * 1024);

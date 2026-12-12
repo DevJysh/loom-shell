@@ -8,8 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Initial pure-Rust monorepo workspace (`loom-core`, `loom-qs`, `loom-accel`, `loom-cli`, `loom-hub-schema`, `loom-shell`).
+- Pure-Rust monorepo workspace (`loom-core`, `loom-qs`, `loom-accel`, `loom-launcher`, `loom-files`, `loom-cli`, `loom-hub-schema`, `loom-shell`).
 - Default **Anastasya** palette (`palettes/anastasya.json`) in dark (*Winter*) and light (*Snow*) modes.
-- Default Ligne Claire comic configuration templates and Niri keybinds (`config/defaults/`).
+- Segmented comic top bar specification, preview artwork (`assets/bar-preview.svg`), and default TOML/KDL configs (`config/defaults/`).
 - Architecture, design system, and milestone roadmap documentation (`docs/`).
 - GitHub Actions CI workflow, issue forms, pull request template, and Dependabot configuration.

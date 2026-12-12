@@ -1,0 +1,19 @@
+[package]
+name = "loom-launcher"
+description = "Pure-Rust multi-mode application launcher and dmenu replacement styled for Loom Shell."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "loom-launcher"
+path = "src/main.rs"
+
+[dependencies]
+loom-core.workspace = true
+
+[lints]
+workspace = true

@@ -3,19 +3,21 @@ order = ["primary"]
 
 [bar.primary]
 enabled = true
-position = "left"
-thickness = 46
-padding = 10
+position = "top"
+thickness = 40
+padding = 8
 widget_spacing = 6
 margin_edge = 8
 margin_ends = 10
-radius = 2
+radius = 3
 border_width = 2.0
 capsule = true
-capsule_border_width = 1.5
+capsule_border_width = 1.75
 contact_shadow = true
+shadow_offset_x = 2.0
+shadow_offset_y = 2.0
 reserve_space = true
 
-start = ["crest", "workspaces", "sysmon"]
-center = ["clock", "date", "clipboard"]
-end = ["audio_visualizer", "notifications", "brightness", "session"]
+start = ["crest", "active_window", "media", "tray", "updates"]
+center = ["workspace_dock"]
+end = ["audio", "network", "battery", "sysmon", "clock", "night_light", "notifications"]

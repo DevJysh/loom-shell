@@ -11,7 +11,7 @@ Security-sensitive areas of Loom Shell include:
 - Session locking (`ext-session-lock-v1`) and PAM authentication
 - Polkit authentication agent dialogs
 - Sandboxed Luau plugin execution and capability boundaries
-- Prebuilt release SHA-256 verification and atomic updates (`loom update`)
+- Sandboxed thumbnail decoding and archive extraction in `loom-files`
 - Local IPC socket permissions
 
 ## Reporting a Vulnerability

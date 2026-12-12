@@ -5,6 +5,8 @@ members = [
     "crates/loom-hub-schema",
     "crates/loom-qs",
     "crates/loom-accel",
+    "crates/loom-launcher",
+    "crates/loom-files",
     "crates/loom-cli",
     "crates/loom-shell",
 ]
@@ -16,13 +18,9 @@ rust-version = "1.82"
 license = "MIT"
 authors = ["DevJysh"]
 repository = "https://github.com/DevJysh/loom-shell"
-homepage = "https://github.com/DevJysh/loom-shell"
-keywords = ["wayland", "niri", "desktop-shell", "layer-shell", "rust"]
-categories = ["gui", "os::linux-apis"]
 
 [workspace.dependencies]
 loom-core = { path = "crates/loom-core" }
-loom-hub-schema = { path = "crates/loom-hub-schema" }
 loom-qs = { path = "crates/loom-qs" }
 loom-accel = { path = "crates/loom-accel" }
 

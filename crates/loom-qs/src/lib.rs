@@ -37,9 +37,9 @@ mod tests {
     use loom_core::{BarEdge, VisualStyle};
 
     #[test]
-    fn runtime_config_uses_left_bar_and_ligne_claire_by_default() {
+    fn runtime_config_uses_top_bar_and_ligne_claire_by_default() {
         let cfg = RuntimeConfig::default();
-        assert_eq!(cfg.bar_edge, BarEdge::Left);
+        assert_eq!(cfg.bar_edge, BarEdge::Top);
         assert_eq!(cfg.style, VisualStyle::LigneClaire);
     }
 }

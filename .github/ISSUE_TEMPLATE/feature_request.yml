@@ -9,8 +9,10 @@ body:
       label: Area
       options:
         - loom-qs (Runtime / Rendering / Animations)
-        - loom-accel (Daemon / Niri IPC / Services)
-        - loom-cli (CLI / Updates / Diagnostics)
+        - loom-accel (Services / Niri IPC / Telemetry)
+        - loom-launcher (App Launcher & dmenu)
+        - loom-files (File Explorer & XDG Portal)
+        - loom-cli (CLI & Diagnostics)
         - Bar, Panels & Design System
         - Loom Hub & Plugins
         - Documentation

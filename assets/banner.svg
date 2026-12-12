@@ -5,7 +5,7 @@
     </pattern>
   </defs>
 
-  <!-- Outer background -->
+  <!-- Outer canvas -->
   <rect width="1200" height="300" fill="#080B12"/>
 
   <!-- Hard comic offset shadow -->
@@ -38,23 +38,23 @@
   <!-- Masthead Copy -->
   <text x="272" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="3.5" fill="#DFC180">NIRI WAYLAND SHELL  //  PURE RUST  //  LIGNE CLAIRE</text>
   <text x="270" y="164" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" letter-spacing="4" fill="#EEF4FA">LOOM SHELL</text>
-  <text x="272" y="206" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500" letter-spacing="0.8" fill="#A9BCD4">A calming presence — fast, leak-free, and built for graphic-novel clarity.</text>
+  <text x="272" y="206" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="500" letter-spacing="0.8" fill="#A9BCD4">A calming presence — fast, lean, leak-free, and inked for clarity.</text>
 
   <!-- Right Palette Stamp Card (Anastasya) -->
-  <g transform="translate(918, 66)">
-    <rect x="6" y="6" width="204" height="156" rx="4" fill="#05070B"/>
-    <rect x="0" y="0" width="204" height="156" rx="4" fill="#121824" stroke="#3D5270" stroke-width="2"/>
+  <g transform="translate(914, 66)">
+    <rect x="6" y="6" width="212" height="156" rx="4" fill="#05070B"/>
+    <rect x="0" y="0" width="212" height="156" rx="4" fill="#121824" stroke="#3D5270" stroke-width="2"/>
     <text x="16" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="2" fill="#DFC180">PALETTE // 01</text>
     <text x="16" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" fill="#EEF4FA">Anastasya</text>
-    <line x1="16" y1="64" x2="188" y2="64" stroke="#2A3A52" stroke-width="1.5"/>
+    <line x1="16" y1="64" x2="196" y2="64" stroke="#2A3A52" stroke-width="1.5"/>
 
     <!-- Swatches -->
     <rect x="16" y="80" width="28" height="28" rx="2" fill="#93C9F5" stroke="#EEF4FA" stroke-width="1.5"/>
-    <rect x="52" y="80" width="28" height="28" rx="2" fill="#EEF4FA" stroke="#3D5270" stroke-width="1.5"/>
-    <rect x="88" y="80" width="28" height="28" rx="2" fill="#DFC180" stroke="#0C1018" stroke-width="1.5"/>
-    <rect x="124" y="80" width="28" height="28" rx="2" fill="#5D8CC2" stroke="#EEF4FA" stroke-width="1.5"/>
-    <rect x="160" y="80" width="28" height="28" rx="2" fill="#0C1018" stroke="#93C9F5" stroke-width="1.5"/>
+    <rect x="54" y="80" width="28" height="28" rx="2" fill="#EEF4FA" stroke="#3D5270" stroke-width="1.5"/>
+    <rect x="92" y="80" width="28" height="28" rx="2" fill="#DFC180" stroke="#0C1018" stroke-width="1.5"/>
+    <rect x="130" y="80" width="28" height="28" rx="2" fill="#5D8CC2" stroke="#EEF4FA" stroke-width="1.5"/>
+    <rect x="168" y="80" width="28" height="28" rx="2" fill="#0C1018" stroke="#93C9F5" stroke-width="1.5"/>
 
-    <text x="16" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8EA3BD">BAR · HUB · CANVAS · LOCK</text>
+    <text x="16" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#8EA3BD">BAR · LAUNCHER · FILES · LOCK</text>
   </g>
 </svg>
