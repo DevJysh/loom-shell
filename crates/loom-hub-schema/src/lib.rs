@@ -3,8 +3,8 @@
 /// Category of package distributed through Loom Hub.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum PluginKind {
-    /// Complete shell layout family.
-    Family,
+    /// Custom shell layout preset.
+    Layout,
     /// Bar widget component.
     BarWidget,
     /// Desktop canvas widget component.

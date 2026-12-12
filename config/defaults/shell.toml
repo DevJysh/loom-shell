@@ -1,5 +1,4 @@
 [shell]
-family = "folio"
 style = "ligne-claire"
 polkit_agent = true
 font_family = "Space Grotesk"

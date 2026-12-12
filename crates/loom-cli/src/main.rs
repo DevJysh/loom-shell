@@ -4,7 +4,7 @@ use std::env;
 use std::process::ExitCode;
 
 use loom_accel::discover_niri_socket;
-use loom_core::{ShellFamily, VisualStyle, DEFAULT_PALETTE};
+use loom_core::{BarEdge, VisualStyle, DEFAULT_PALETTE};
 
 fn print_usage() {
     println!("loom {}", env!("CARGO_PKG_VERSION"));
@@ -30,7 +30,7 @@ fn run_doctor() {
     println!("  version        : {}", env!("CARGO_PKG_VERSION"));
     println!("  wayland        : {wayland_display}");
     println!("  niri socket    : {niri_socket}");
-    println!("  default family : {}", ShellFamily::default());
+    println!("  default bar    : {}", BarEdge::default());
     println!("  default style  : {}", VisualStyle::default());
     println!("  default palette: {DEFAULT_PALETTE}");
 }

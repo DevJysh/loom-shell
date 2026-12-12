@@ -45,9 +45,11 @@ Defined in [`palettes/anastasya.json`](../palettes/anastasya.json).
 | `on_surface` | `#101724` | High-contrast dark ink typography |
 | `outline` | `#384E6E` | Panel ink strokes |
 
-## Shell Families × Global Styles
+## Global Material Styles
 
-Shell layout and visual material are independent axes:
+Every Loom Shell surface adapts cleanly across four visual material presets:
 
-- **Families**: `Folio` (edge bar + attached panels), `Weave` (dynamic island + dock), `Plate` (floating bar + spread dashboard), `Desk` (grounded taskbar + Start drawer).
-- **Global Styles**: `Ligne Claire` (signature comic ink), `Nocturne Ink` (high-contrast dark print), `Washi Paper` (calm warm parchment), `Quiet Glass` (frosted blur + hairline ink).
+- **Ligne Claire** *(default)*: Crisp `2px` ink borders, tight corners, offset contact shadows, subtle paper grain.
+- **Nocturne Ink**: High-contrast dark graphic-novel print treatment.
+- **Washi Paper**: Calm daytime warm-paper ink surfaces.
+- **Quiet Glass**: Soft frosted compositor blur with hairline ink borders.

@@ -1,0 +1,144 @@
+// Default Loom Shell + Niri keybindings.
+// Include from ~/.config/niri/config.kdl with:
+//   include "keybinds.kdl"
+
+binds {
+    Mod+Shift+Escape { show-hotkey-overlay; }
+
+    // ─── Applications ───
+    Mod+T hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+W hotkey-overlay-title="Open Browser: LibreWolf" { spawn "librewolf"; }
+    Mod+E hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+    // Mod+Shift+E hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }
+
+    // ─── Loom Shell ───
+    Mod+Space hotkey-overlay-title="Loom: App Launcher" { spawn-sh "loom msg panel-toggle launcher"; }
+    Mod+S hotkey-overlay-title="Loom: Control Center" { spawn-sh "loom msg panel-toggle control-center"; }
+    Mod+Shift+S hotkey-overlay-title="Loom: Settings" { spawn-sh "loom msg settings-toggle"; }
+    Mod+Shift+Return hotkey-overlay-title="Loom: Wallpaper Selector" { spawn-sh "loom msg panel-toggle wallpaper"; }
+    Mod+Alt+L hotkey-overlay-title="Loom: Lock Screen" { spawn-sh "loom msg session lock"; }
+    Mod+Shift+Q hotkey-overlay-title="Loom: Session Menu" { spawn-sh "loom msg panel-toggle session"; }
+
+    // ─── Media Controls ───
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "loom msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "loom msg volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "loom msg volume-mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "loom msg mic-mute"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "loom msg media next"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "loom msg media previous"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "loom msg media play"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "loom msg media stop"; }
+
+    // ─── Brightness Controls ───
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "loom msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "loom msg brightness-down"; }
+
+    // ─── Window Movement and Focus ───
+    Mod+Q { close-window; }
+
+    Mod+Left { focus-column-left; }
+    Mod+H { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+L { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+K { focus-window-up; }
+    Mod+Down { focus-window-down; }
+    Mod+J { focus-window-down; }
+
+    Mod+Ctrl+Left { move-column-left; }
+    Mod+Ctrl+H { move-column-left; }
+    Mod+Ctrl+Right { move-column-right; }
+    Mod+Ctrl+L { move-column-right; }
+    Mod+Ctrl+Up { move-window-up; }
+    Mod+Ctrl+K { move-window-up; }
+    Mod+Ctrl+Down { move-window-down; }
+    Mod+Ctrl+J { move-window-down; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End { move-column-to-last; }
+
+    Mod+Shift+Left { focus-monitor-left; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+Up { focus-monitor-up; }
+    Mod+Shift+Down { focus-monitor-down; }
+
+    Mod+Shift+Ctrl+Left { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+Up { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Down { move-column-to-monitor-down; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+
+    Mod+Comma { consume-window-into-column; }
+    Mod+Period { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+
+    // ─── Workspace Switching ───
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft { move-column-left; }
+
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp { move-column-left; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1; }
+    Mod+Ctrl+2 { move-column-to-workspace 2; }
+    Mod+Ctrl+3 { move-column-to-workspace 3; }
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+
+    Mod+Tab { focus-workspace-previous; }
+
+    // ─── Layout Controls ───
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    // ─── Modes & Overview ───
+    Mod+A { toggle-window-floating; }
+    Mod+D { maximize-column; }
+    Mod+F { fullscreen-window; }
+    Mod+Shift+W { toggle-column-tabbed-display; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+O repeat=false { toggle-overview; }
+    Print { screenshot; }
+
+    // ─── Emergency Escape & Session ───
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+P { power-off-monitors; }
+    Ctrl+Alt+Delete { quit; }
+}

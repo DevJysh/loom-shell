@@ -5,51 +5,46 @@ use std::fmt;
 /// Default palette bundled with Loom Shell.
 pub const DEFAULT_PALETTE: &str = "Anastasya";
 
-/// The four swappable shell layout families.
+/// Screen edge where a primary bar or panel anchors.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
-pub enum ShellFamily {
-    /// Edge-anchored comic bar with attached sidebars and capsules.
+pub enum BarEdge {
+    /// Anchored to the left display edge.
     #[default]
-    Folio,
-    /// Dynamic island on any edge paired with a quiet auto-hiding dock.
-    Weave,
-    /// Floating bar with a unified multi-page spread dashboard.
-    Plate,
-    /// Grounded taskbar with Start drawer and utility panels.
-    Desk,
+    Left,
+    /// Anchored to the right display edge.
+    Right,
+    /// Anchored to the top display edge.
+    Top,
+    /// Anchored to the bottom display edge.
+    Bottom,
 }
 
-impl ShellFamily {
-    /// Returns the next family in the `Super+Shift+W` hot-switch cycle.
-    #[must_use]
-    pub const fn next(self) -> Self {
-        match self {
-            Self::Folio => Self::Weave,
-            Self::Weave => Self::Plate,
-            Self::Plate => Self::Desk,
-            Self::Desk => Self::Folio,
-        }
-    }
-
+impl BarEdge {
     /// Returns the canonical lowercase identifier for configuration and IPC.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
         match self {
-            Self::Folio => "folio",
-            Self::Weave => "weave",
-            Self::Plate => "plate",
-            Self::Desk => "desk",
+            Self::Left => "left",
+            Self::Right => "right",
+            Self::Top => "top",
+            Self::Bottom => "bottom",
         }
+    }
+
+    /// Returns `true` when the bar renders vertically along a side edge.
+    #[must_use]
+    pub const fn is_vertical(self) -> bool {
+        matches!(self, Self::Left | Self::Right)
     }
 }
 
-impl fmt::Display for ShellFamily {
+impl fmt::Display for BarEdge {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
-/// Orthogonal visual styles applicable to any [`ShellFamily`].
+/// Visual styles applicable across all Loom Shell surfaces.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum VisualStyle {
     /// Crisp ink borders, tight corners, offset contact shadows, and subtle paper grain.
@@ -102,21 +97,20 @@ impl Default for MemoryBudget {
 
 #[cfg(test)]
 mod tests {
-    use super::{MemoryBudget, ShellFamily, VisualStyle, DEFAULT_PALETTE};
+    use super::{BarEdge, MemoryBudget, VisualStyle, DEFAULT_PALETTE};
 
     #[test]
-    fn family_cycle_wraps_cleanly() {
-        let start = ShellFamily::Folio;
-        assert_eq!(start.next(), ShellFamily::Weave);
-        assert_eq!(start.next().next(), ShellFamily::Plate);
-        assert_eq!(start.next().next().next(), ShellFamily::Desk);
-        assert_eq!(start.next().next().next().next(), ShellFamily::Folio);
+    fn bar_edge_orientation_matches_side() {
+        assert!(BarEdge::Left.is_vertical());
+        assert!(BarEdge::Right.is_vertical());
+        assert!(!BarEdge::Top.is_vertical());
+        assert!(!BarEdge::Bottom.is_vertical());
     }
 
     #[test]
     fn defaults_match_design_contract() {
         assert_eq!(DEFAULT_PALETTE, "Anastasya");
-        assert_eq!(ShellFamily::default().as_str(), "folio");
+        assert_eq!(BarEdge::default().as_str(), "left");
         assert_eq!(VisualStyle::default().as_str(), "ligne-claire");
         let budget = MemoryBudget::default();
         assert_eq!(budget.texture_cache_bytes, 32 * 1024 * 1024);

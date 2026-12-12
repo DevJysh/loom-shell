@@ -43,8 +43,12 @@ Offloads I/O, IPC, and compute-heavy work from the rendering thread:
 
 Low-latency control plane over Unix domain sockets:
 
-- `loom panel toggle <surface>` — Toggle launcher, control center, notifications, settings, hub, or lockscreen.
-- `loom family set|cycle [name]` — Hot-switch between Folio, Weave, Plate, and Desk.
+- `loom msg panel-toggle <surface>` — Toggle launcher, control-center, wallpaper, or session panels.
+- `loom msg settings-toggle` — Toggle the live Visual Settings Studio.
+- `loom msg session lock` — Engage the native `ext-session-lock-v1` lockscreen.
+- `loom msg volume-up|volume-down|volume-mute|mic-mute` — Audio controls (lockscreen-safe).
+- `loom msg media play|stop|next|previous` — MPRIS playback controls.
+- `loom msg brightness-up|brightness-down` — Display backlight controls.
 - `loom style set <name>` — Switch visual style without restarting the shell.
 - `loom theme apply <palette|wallpaper>` — Apply palette and sync templates atomically.
 - `loom hub search|install|remove|update|check` — Manage and validate Loom Hub packages.
@@ -56,11 +60,11 @@ Low-latency control plane over Unix domain sockets:
 Memory stability is enforced structurally across all crates:
 
 1. **`unsafe_code = "deny"`** at the workspace level for core logic, isolating platform FFI strictly to audited dependencies.
-2. **Arena-Backed UI Trees**: Each Wayland surface owns a generational arena. Closing a panel, reloading a script, or switching shell families frees the entire generation in O(1), preventing reference cycles.
+2. **Arena-Backed UI Trees**: Each Wayland surface owns a generational arena. Closing a panel, reloading a script, or switching styles frees the entire generation in O(1), preventing reference cycles.
 3. **RAII Surface Ownership**: Every `LayerSurface`, `PopupSurface`, and `LockSurface` destroys its Wayland protocol handles and GPU swapchain textures on `Drop`, including on monitor unplug or session unlock.
 4. **Hard-Capped Caches**: All wallpaper, thumbnail, album-art, and glyph caches enforce explicit byte budgets with LRU eviction.
 5. **Plugin Sandboxing**: Each Hub plugin runs inside an isolated Luau state with an enforced memory limit (8 MiB default) and per-frame time budget.
-6. **Soak-Test Verification**: CI validates repeated panel open/close, family hot-switches, wallpaper transitions, and lock/unlock cycles for flat RSS and Wayland object counts.
+6. **Soak-Test Verification**: CI validates repeated panel open/close, style switches, wallpaper transitions, and lock/unlock cycles for flat RSS and Wayland object counts.
 
 ## Distribution Model
 

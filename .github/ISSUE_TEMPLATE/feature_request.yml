@@ -1,5 +1,5 @@
 name: Feature Request
-description: Propose a new widget, shell family enhancement, or capability.
+description: Propose a new widget, panel enhancement, or capability.
 title: "[feat]: "
 labels: ["enhancement"]
 body:
@@ -11,7 +11,7 @@ body:
         - loom-qs (Runtime / Rendering / Animations)
         - loom-accel (Daemon / Niri IPC / Services)
         - loom-cli (CLI / Updates / Diagnostics)
-        - Shell Families & Design System
+        - Bar, Panels & Design System
         - Loom Hub & Plugins
         - Documentation
     validations:

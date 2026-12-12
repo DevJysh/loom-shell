@@ -55,6 +55,6 @@
     <rect x="124" y="80" width="28" height="28" rx="2" fill="#5D8CC2" stroke="#EEF4FA" stroke-width="1.5"/>
     <rect x="160" y="80" width="28" height="28" rx="2" fill="#0C1018" stroke="#93C9F5" stroke-width="1.5"/>
 
-    <text x="16" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8EA3BD">FOLIO · WEAVE · PLATE · DESK</text>
+    <text x="16" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#8EA3BD">BAR · HUB · CANVAS · LOCK</text>
   </g>
 </svg>

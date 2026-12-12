@@ -3,7 +3,7 @@
 //! Designed around arena-backed UI trees, damage-driven frame pacing, RAII Wayland surface
 //! ownership, and custom GPU comic shaders.
 
-use loom_core::{MemoryBudget, ShellFamily, VisualStyle};
+use loom_core::{BarEdge, MemoryBudget, VisualStyle};
 
 /// Wayland surface role managed by the runtime.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -23,8 +23,8 @@ pub enum SurfaceRole {
 /// Snapshot of active runtime configuration.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct RuntimeConfig {
-    /// Active shell layout family.
-    pub family: ShellFamily,
+    /// Screen edge for the primary bar.
+    pub bar_edge: BarEdge,
     /// Active visual style preset.
     pub style: VisualStyle,
     /// Enforced memory caps for texture caches and sandboxed plugins.
@@ -34,12 +34,12 @@ pub struct RuntimeConfig {
 #[cfg(test)]
 mod tests {
     use super::RuntimeConfig;
-    use loom_core::{ShellFamily, VisualStyle};
+    use loom_core::{BarEdge, VisualStyle};
 
     #[test]
-    fn runtime_config_uses_folio_ligne_claire_by_default() {
+    fn runtime_config_uses_left_bar_and_ligne_claire_by_default() {
         let cfg = RuntimeConfig::default();
-        assert_eq!(cfg.family, ShellFamily::Folio);
+        assert_eq!(cfg.bar_edge, BarEdge::Left);
         assert_eq!(cfg.style, VisualStyle::LigneClaire);
     }
 }

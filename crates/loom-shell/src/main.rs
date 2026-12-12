@@ -6,7 +6,7 @@ use loom_qs::RuntimeConfig;
 fn main() {
     let config = RuntimeConfig::default();
     let version = env!("CARGO_PKG_VERSION");
-    let family = config.family;
+    let bar_edge = config.bar_edge;
     let style = config.style;
-    println!("loom-shell {version} (family={family}, style={style}, palette={DEFAULT_PALETTE})");
+    println!("loom-shell {version} (bar={bar_edge}, style={style}, palette={DEFAULT_PALETTE})");
 }
