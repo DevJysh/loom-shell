@@ -1,8 +1,20 @@
 //! `loom-accel` — Background native accelerator daemon for Loom Shell.
 //!
 //! Offloads Niri IPC event streaming, OKLCH wallpaper color extraction, busy-region sampling,
-//! bounded-LRU thumbnail caching, hardware telemetry, fuzzy search, and MPRIS/PipeWire audio
-//! spectrum analysis away from the UI rendering loop.
+//! bounded-LRU thumbnail caching, hardware telemetry, fuzzy search, D-Bus notifications, and
+//! MPRIS/PipeWire audio analysis away from the UI rendering loop.
+
+pub mod apps;
+pub mod audio;
+pub mod brightness;
+pub mod calc;
+pub mod clipboard;
+pub mod media;
+pub mod niri;
+pub mod notifications;
+pub mod state;
+pub mod sysmon;
+pub mod wallpaper;
 
 use std::env;
 use std::path::PathBuf;

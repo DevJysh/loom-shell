@@ -13,7 +13,11 @@ name = "loom-launcher"
 path = "src/main.rs"
 
 [dependencies]
+clap.workspace = true
+dirs.workspace = true
+loom-accel.workspace = true
 loom-core.workspace = true
+loom-qs.workspace = true
 
 [lints]
 workspace = true

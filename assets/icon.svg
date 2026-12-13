@@ -1,23 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Loom Shell">
+  <defs>
+    <!-- One primary 60-degree snowflake arm pointing straight up -->
+    <g id="flake-arm">
+      <!-- Frost-cobalt backing spine for comic ink depth -->
+      <line x1="0" y1="-9" x2="0" y2="-35" stroke="#5D8CC2" stroke-width="5" stroke-linecap="round"/>
+      <!-- Primary snow-white axis -->
+      <line x1="0" y1="-9" x2="0" y2="-35" stroke="#EEF4FA" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Inner & outer frost-blue chevrons at exact 60-degree crystal angles -->
+      <path d="M-8,-20.5 L0,-15.5 L8,-20.5" fill="none" stroke="#93C9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-9.5,-30.5 L0,-25 L9.5,-30.5" fill="none" stroke="#93C9F5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Diamond crystal tip -->
+      <polygon points="0,-43 4,-37 0,-32 -4,-37" fill="#EEF4FA" stroke="#5D8CC2" stroke-width="1.2" stroke-linejoin="miter"/>
+    </g>
+    <!-- Secondary 30-degree inter-axis rib -->
+    <g id="flake-rib">
+      <line x1="0" y1="-10" x2="0" y2="-19" stroke="#5D8CC2" stroke-width="2" stroke-linecap="round"/>
+      <polygon points="0,-22.5 2.5,-19.5 0,-16.5 -2.5,-19.5" fill="#93C9F5" stroke="#0C1018" stroke-width="0.9"/>
+    </g>
+  </defs>
+
   <!-- Hard comic offset shadow -->
-  <rect x="14" y="14" width="104" height="104" rx="8" fill="#05070B"/>
+  <rect x="14" y="14" width="104" height="104" rx="8" fill="#04060A"/>
   <!-- Base ink card -->
   <rect x="8" y="8" width="104" height="104" rx="8" fill="#0C1018" stroke="#93C9F5" stroke-width="3"/>
   <!-- Inner filigree gold hairline frame -->
-  <rect x="16" y="16" width="88" height="88" rx="4" fill="none" stroke="#DFC180" stroke-width="1.25" stroke-opacity="0.7"/>
+  <rect x="16" y="16" width="88" height="88" rx="4" fill="none" stroke="#DFC180" stroke-width="1.2" stroke-opacity="0.65"/>
 
-  <!-- Woven frost-loom warp & weft threads -->
-  <g stroke-linecap="square" stroke-linejoin="miter">
-    <!-- Diagonal lattice -->
-    <path d="M36 36 L84 84 M84 36 L36 84" stroke="#5D8CC2" stroke-width="2.5" stroke-opacity="0.85"/>
-    <!-- Vertical & horizontal woven bars -->
-    <path d="M60 26 L60 94 M26 60 L94 60" stroke="#93C9F5" stroke-width="3"/>
-    <!-- Woven diamond frame -->
-    <polygon points="60,28 92,60 60,92 28,60" fill="#121824" fill-opacity="0.88" stroke="#EEF4FA" stroke-width="2.5"/>
-    <!-- Inner woven threads -->
-    <path d="M46 46 L74 46 L74 74 L46 74 Z" fill="none" stroke="#93C9F5" stroke-width="2"/>
-    <!-- Imperial gold center prism -->
-    <polygon points="60,46 74,60 60,74 46,60" fill="#DFC180" stroke="#0C1018" stroke-width="2"/>
-    <circle cx="60" cy="60" r="3.5" fill="#0C1018"/>
+  <!-- 6-Point Crystalline Snowflake centered at (60, 60) -->
+  <g transform="translate(60, 60)">
+    <!-- Secondary 30° lattice ribs -->
+    <use href="#flake-rib" transform="rotate(30)"/>
+    <use href="#flake-rib" transform="rotate(90)"/>
+    <use href="#flake-rib" transform="rotate(150)"/>
+    <use href="#flake-rib" transform="rotate(210)"/>
+    <use href="#flake-rib" transform="rotate(270)"/>
+    <use href="#flake-rib" transform="rotate(330)"/>
+
+    <!-- Primary 60° crystal arms -->
+    <use href="#flake-arm"/>
+    <use href="#flake-arm" transform="rotate(60)"/>
+    <use href="#flake-arm" transform="rotate(120)"/>
+    <use href="#flake-arm" transform="rotate(180)"/>
+    <use href="#flake-arm" transform="rotate(240)"/>
+    <use href="#flake-arm" transform="rotate(300)"/>
+
+    <!-- Hexagonal ink core -->
+    <polygon points="0,-10.5 9.1,-5.25 9.1,5.25 0,10.5 -9.1,5.25 -9.1,-5.25" fill="#121824" stroke="#93C9F5" stroke-width="2" stroke-linejoin="miter"/>
+
+    <!-- Filigree gold 6-point inner star -->
+    <polygon points="0,-6.5 1.9,-2.4 5.6,-3.25 3.1,0 5.6,3.25 1.9,2.4 0,6.5 -1.9,2.4 -5.6,3.25 -3.1,0 -5.6,-3.25 -1.9,-2.4" fill="#DFC180" stroke="#0C1018" stroke-width="0.9" stroke-linejoin="miter"/>
+    <circle cx="0" cy="0" r="1.6" fill="#0C1018"/>
   </g>
 </svg>

@@ -13,8 +13,21 @@ name = "loom-shell"
 path = "src/main.rs"
 
 [dependencies]
+chrono.workspace = true
+dirs.workspace = true
+loom-accel.workspace = true
 loom-core.workspace = true
+loom-files.workspace = true
+loom-hub-schema.workspace = true
+loom-launcher.workspace = true
 loom-qs.workspace = true
+notify.workspace = true
+pam-client.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus.workspace = true
 
 [lints]
 workspace = true

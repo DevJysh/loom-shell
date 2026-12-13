@@ -1,8 +1,13 @@
-//! `loom-files` — Native pure-Rust Wayland file explorer and XDG Desktop Portal picker.
+//! `loom-files` — Native pure-Rust Wayland file explorer and `XDG Desktop Portal` picker.
 //!
-//! Built on the same GPU rendering stack as Loom Shell (`loom-qs`) with single-process
-//! multi-window architecture, non-blocking background I/O, `FreeDesktop` thumbnail cache reuse,
-//! rich side previews, archive browsing, and undoable file operations.
+//! Built on the same rendering stack as Loom Shell (`loom-qs`) with multi-tab and split-pane
+//! views, non-blocking I/O, `FreeDesktop` thumbnail cache reuse, rich side previews, archive
+//! inspection/extraction, Trash support, and undo/redo history.
+
+pub mod fs_ops;
+pub mod portal;
+pub mod thumbs;
+pub mod ui;
 
 use std::fmt;
 use std::path::PathBuf;
@@ -20,6 +25,17 @@ pub enum FileViewMode {
 }
 
 impl FileViewMode {
+    /// Parses a view mode flag (`grid`, `list`, or `miller`).
+    #[must_use]
+    pub fn parse(raw: &str) -> Option<Self> {
+        match raw.trim().to_ascii_lowercase().as_str() {
+            "grid" => Some(Self::Grid),
+            "list" => Some(Self::List),
+            "miller" | "columns" => Some(Self::MillerColumns),
+            _ => None,
+        }
+    }
+
     /// Returns the canonical lowercase identifier for configuration and CLI flags.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -44,7 +60,7 @@ pub struct ExplorerConfig {
     pub initial_path: PathBuf,
     /// Active layout mode.
     pub view: FileViewMode,
-    /// Show the side preview panel for images, text, PDFs, and media.
+    /// Show the side preview panel for images, text, and archives.
     pub show_preview: bool,
     /// Show dotfiles and hidden entries.
     pub show_hidden: bool,
@@ -55,7 +71,7 @@ pub struct ExplorerConfig {
 impl Default for ExplorerConfig {
     fn default() -> Self {
         Self {
-            initial_path: PathBuf::from("."),
+            initial_path: dirs::home_dir().unwrap_or_else(|| PathBuf::from(".")),
             view: FileViewMode::Grid,
             show_preview: true,
             show_hidden: false,

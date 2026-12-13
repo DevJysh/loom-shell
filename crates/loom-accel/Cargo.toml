@@ -1,6 +1,6 @@
 [package]
 name = "loom-accel"
-description = "Background native accelerator daemon for Niri IPC, color extraction, sensors, search, and media."
+description = "Background native accelerator daemon for Niri IPC, color extraction, sensors, search, notifications, and media."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,7 +9,17 @@ authors.workspace = true
 repository.workspace = true
 
 [dependencies]
+dirs.workspace = true
+image.workspace = true
 loom-core.workspace = true
+md-5.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sysinfo.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+zbus.workspace = true
 
 [lints]
 workspace = true

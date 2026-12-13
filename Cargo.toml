@@ -21,8 +21,41 @@ repository = "https://github.com/DevJysh/loom-shell"
 
 [workspace.dependencies]
 loom-core = { path = "crates/loom-core" }
+loom-hub-schema = { path = "crates/loom-hub-schema" }
 loom-qs = { path = "crates/loom-qs" }
 loom-accel = { path = "crates/loom-accel" }
+loom-launcher = { path = "crates/loom-launcher" }
+loom-files = { path = "crates/loom-files" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+chrono = { version = "0.4", features = ["serde"] }
+dirs = "6"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "net", "io-util", "macros", "process", "signal"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+sysinfo = "0.33"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+notify = "7"
+
+smithay-client-toolkit = "0.19"
+tiny-skia = "0.11"
+cosmic-text = "0.12"
+taffy = "0.7"
+slotmap = "1"
+mlua = { version = "0.10", features = ["luau", "vendored"] }
+
+trash = "5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+tar = "0.4"
+flate2 = "1"
+md-5 = "0.10"
+pam-client = "0.5"
 
 [workspace.lints.rust]
 unsafe_code = "deny"
@@ -32,6 +65,10 @@ missing_docs = "warn"
 all = { level = "warn", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 module_name_repetitions = "allow"
+similar_names = "allow"
+many_single_char_names = "allow"
+struct_excessive_bools = "allow"
+too_many_lines = "allow"
 
 [profile.release]
 lto = "thin"

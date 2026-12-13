@@ -25,11 +25,11 @@
 
 ## Overview
 
-- **Pure-Rust Wayland Runtime (`loom-qs`)** — Direct `smithay-client-toolkit`, `wgpu`/`vello`, `taffy`, and `cosmic-text` stack with custom comic WGSL shaders and sandboxed Luau plugins. No Qt, GTK, or Electron.
-- **Segmented Comic Bar & Panels** — Inked capsule top bar (configurable to any edge), Control Center, Notifications, OSD, Visual Settings Studio, Desktop Canvas, and `ext-session-lock-v1` Lockscreen.
+- **Pure-Rust Wayland Runtime (`loom-qs`)** — Direct `smithay-client-toolkit`, `tiny-skia`, `taffy`, and `cosmic-text` stack with procedural Ligne Claire comic styling and sandboxed Luau plugins. No Qt, GTK, or Electron.
+- **Segmented Comic Bar & Panels** — Inked capsule top bar (configurable to any edge), Control Center, Notifications, OSD, Visual Settings Studio, Desktop Canvas, Wallpaper Crafter, and `ext-session-lock-v1` Lockscreen.
 - **Native App Launcher (`loom-launcher`)** — Rofi-class multi-mode launcher (`drun`, `run`, `window`, `ssh`, `filebrowser`, `clipboard`, `calc`, `emoji`, `dmenu`) rebuilt in Rust to match Loom Shell.
-- **Native File Explorer (`loom-files`)** — GPU-accelerated pure-Rust Wayland file manager and `xdg-desktop-portal` file picker with tabs, split view, Grid/List/Miller views, rich previews, archives, and undo/redo.
-- **Zero-Leak Architecture** — Arena-backed UI trees, strict RAII Wayland/GPU surface teardown, bounded LRU texture caches, `unsafe_code = "deny"`, and zero idle frame wakeups.
+- **Native File Explorer (`loom-files`)** — Fast pure-Rust Wayland file manager and picker with tabs, split view, Grid/List/Miller views, rich previews, archives, and undo/redo.
+- **Zero-Leak Architecture** — Arena-backed UI trees, strict RAII Wayland surface teardown, bounded LRU texture caches, `unsafe_code = "deny"`, and idle-quiet frame pacing.
 
 ---
 
@@ -67,10 +67,10 @@ Drop [`config/defaults/keybinds.kdl`](config/defaults/keybinds.kdl) into `~/.con
 | Crate | Role |
 | :--- | :--- |
 | [`loom-core`](crates/loom-core) | Shared types, configuration contracts, and memory budgets |
-| [`loom-qs`](crates/loom-qs) | Pure-Rust declarative Wayland UI runtime and GPU renderer |
-| [`loom-accel`](crates/loom-accel) | Niri IPC, telemetry, color extraction, search, and media services |
+| [`loom-qs`](crates/loom-qs) | Pure-Rust declarative Wayland UI runtime and vector comic renderer |
+| [`loom-accel`](crates/loom-accel) | Niri IPC, telemetry, color extraction, search, wallpaper crafting, and media services |
 | [`loom-launcher`](crates/loom-launcher) | Multi-mode pure-Rust launcher and `dmenu` replacement |
-| [`loom-files`](crates/loom-files) | GPU-accelerated Wayland file explorer and XDG portal picker |
+| [`loom-files`](crates/loom-files) | Native Wayland file explorer and file picker (`--picker`) |
 | [`loom-cli`](crates/loom-cli) | `loom` CLI control plane and diagnostics |
 | [`loom-hub-schema`](crates/loom-hub-schema) | Plugin manifest schema and capability validation |
 | [`loom-shell`](crates/loom-shell) | Main session entrypoint |
@@ -81,13 +81,14 @@ See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DESIGN_SYSTEM.md`](do
 
 ## Build
 
-Requires Rust `1.82+` *(early development — Milestone 0)*:
+Requires Rust `1.82+`:
 
 ```bash
 git clone https://github.com/DevJysh/loom-shell.git
 cd loom-shell
-cargo test --workspace
-cargo run --bin loom -- doctor
+cargo build --workspace --release
+./target/release/loom doctor
+./target/release/loom run
 ```
 
 ---

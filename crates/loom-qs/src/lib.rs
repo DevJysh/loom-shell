@@ -1,7 +1,13 @@
 //! `loom-qs` — Pure-Rust declarative Wayland UI runtime for Loom Shell.
 //!
-//! Designed around arena-backed UI trees, damage-driven frame pacing, RAII Wayland surface
-//! ownership, and custom GPU comic shaders.
+//! Designed around generational arena-backed UI trees, damage-driven frame pacing, RAII Wayland
+//! surface ownership, custom Ligne Claire vector rendering, and a sandboxed Luau plugin host.
+
+pub mod arena;
+pub mod comic;
+pub mod layout;
+pub mod sandbox;
+pub mod wayland;
 
 use loom_core::{BarEdge, MemoryBudget, VisualStyle};
 
